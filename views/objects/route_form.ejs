@@ -1,0 +1,12 @@
+<% layout('layout') -%>
+<h3>Nuevo <%= kind==='v6'?'route6':'route' %></h3>
+<form method="post" action="/objects/<%= kind==='v6'?'route6':'route' %>">
+  <% if (kind==='v6') { %>
+    <label>route6 <input name="route6" placeholder="2001:db8::/32" required></label>
+  <% } else { %>
+    <label>route <input name="route" placeholder="192.0.2.0/24" required></label>
+  <% } %>
+  <label>origin <input name="origin" placeholder="AS65000" required></label>
+  <label>descr <input name="descr" placeholder="descripcion opcional"></label>
+  <button type="submit">Guardar</button>
+</form>

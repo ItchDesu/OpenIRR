@@ -1,0 +1,18 @@
+<% layout('layout') -%>
+<h3>Nuevo as-set</h3>
+<form method="post" action="/objects/as-set">
+  <label>as-set <input name="as_set" placeholder="AS-FOO" required></label>
+  <label>members (separados por comas)
+    <input name="members" placeholder="AS65000, AS65001, AS-BAR">
+  </label>
+  <button type="submit">Guardar</button>
+</form>
+<script>
+document.querySelector('form').addEventListener('submit', (e) => {
+  const el = document.querySelector('[name="members"]');
+  const v = el.value.split(',').map(s=>s.trim()).filter(Boolean);
+  const h = document.createElement('input');
+  h.type='hidden'; h.name='members'; h.value=JSON.stringify(v);
+  el.parentNode.appendChild(h); el.disabled = true;
+});
+</script>

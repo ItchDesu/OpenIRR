@@ -1,0 +1,15 @@
+<% layout('layout') -%>
+<h3>Importar desde RIPE (UTF-8)</h3>
+<form method="post" action="/objects/import-ripe">
+  <label>Query (ASN, prefijo, NIC-hdl, etc.)
+    <input name="query" placeholder="AS214819" required>
+  </label>
+  <button type="submit">Importar</button>
+</form>
+
+<p class="contrast">Esto usa la API REST de RIPE (UTF-8). A diferencia del WHOIS:43, aquí sí vendrán tildes y ñ.</p>
+
+<% if (result) { %>
+  <h4>Resultado</h4>
+  <pre><%= result %></pre>
+<% } %>

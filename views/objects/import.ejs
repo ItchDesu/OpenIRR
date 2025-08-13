@@ -1,0 +1,10 @@
+<% layout('layout') -%>
+<h3>Importar RPSL</h3>
+<form method="post" action="/objects/import">
+  <label>RPSL<textarea name="rpsl" rows="14" required></textarea></label>
+  <button type="submit">Importar</button>
+</form>
+<% if (result) { %>
+  <h4>Resultado</h4>
+  <pre><%= result %></pre>
+<% } %>

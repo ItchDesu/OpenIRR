@@ -1,0 +1,25 @@
+<% layout('layout') -%>
+<h3>Nuevo aut-num</h3>
+<form method="post" action="/objects/aut-num">
+  <label>aut-num <input name="aut_num" placeholder="AS65000" required></label>
+  <label>as-name <input name="as_name" placeholder="AS-NAME" required></label>
+  <label>import (uno por línea)
+    <textarea name="import"></textarea>
+  </label>
+  <label>export (uno por línea)
+    <textarea name="export"></textarea>
+  </label>
+  <button type="submit">Guardar</button>
+</form>
+<script>
+  // convierte textarea en arrays en el POST
+  document.querySelector('form').addEventListener('submit', (e) => {
+    for (const name of ['import','export']) {
+      const el = document.querySelector(`[name="${name}"]`);
+      const v = el.value.split('\n').map(s=>s.trim()).filter(Boolean);
+      const h = document.createElement('input');
+      h.type = 'hidden'; h.name = name; h.value = JSON.stringify(v);
+      el.parentNode.appendChild(h); el.disabled = true;
+    }
+  });
+</script>

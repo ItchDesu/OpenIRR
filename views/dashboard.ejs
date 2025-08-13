@@ -1,0 +1,61 @@
+<% layout('layout') -%>
+<h2>Objetos</h2>
+
+<h3>aut-num</h3>
+<p><a href="/objects/aut-num/new">+ nuevo</a> | <a href="/objects/import-ripe">importar desde RIPE</a> | <a href="/objects/import">importar RPSL</a> | <a href="/objects/export" target="_blank">exportar RPSL</a></p>
+<table role="grid">
+  <thead><tr><th>aut-num</th><th>as-name</th><th>mnt-by</th></tr></thead>
+  <tbody>
+    <% asns.forEach(a => { %>
+      <tr><td><%= a.aut_num %></td><td><%= a.as_name %></td><td><%= a.mnt_by %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<h3>as-set</h3>
+<p><a href="/objects/as-set/new">+ nuevo</a></p>
+<table role="grid">
+  <thead><tr><th>as-set</th><th>members</th><th>mnt-by</th></tr></thead>
+  <tbody>
+    <% assets.forEach(s => { %>
+      <tr><td><%= s.as_set %></td><td><%= (s.members||[]).join(', ') %></td><td><%= s.mnt_by %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<h3>route</h3>
+<p><a href="/objects/route/new">+ nuevo</a></p>
+<table role="grid">
+  <thead><tr><th>route</th><th>origin</th><th>mnt-by</th></tr></thead>
+  <tbody>
+    <% v4s.forEach(r => { %>
+      <tr><td><%= r.route %></td><td><%= r.origin %></td><td><%= r.mnt_by %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<h3>route6</h3>
+<p><a href="/objects/route6/new">+ nuevo</a></p>
+<table role="grid">
+  <thead><tr><th>route6</th><th>origin</th><th>mnt-by</th></tr></thead>
+  <tbody>
+    <% v6s.forEach(r => { %>
+      <tr><td><%= r.route6 %></td><td><%= r.origin %></td><td><%= r.mnt_by %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<h3>as-block</h3>
+<table role="grid">
+  <thead><tr><th>as-block</th><th>range</th><th>org</th><th>mnt-by</th></tr></thead>
+  <tbody>
+    <% (asblocks||[]).forEach(b => { %>
+      <tr>
+        <td><%= b.as_block %></td>
+        <td>AS<%= b.from %> - AS<%= b.to %></td>
+        <td><%= b.org || '' %></td>
+        <td><%= b.mnt_by || '' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
